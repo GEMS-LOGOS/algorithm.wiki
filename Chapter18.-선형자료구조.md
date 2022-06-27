@@ -106,3 +106,6 @@ public class ArrayList {
     }
 }
 ```
+
+### Joshua Bloch..
+<img width="597" alt="image" src="https://user-images.githubusercontent.com/58278026/175934194-60240735-244c-4f27-9fdb-15d2b6be70a8.png">
