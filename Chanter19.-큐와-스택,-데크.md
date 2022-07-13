@@ -19,3 +19,20 @@
 * 스택의 경우 동적 배열을 이용하는 것이 쉬운 편
 * 큐와 데크는 간단하지 않음
 * `head` `tail` 을 포인터로 지정하고, `circular buffer` 형태로 개발하는 것이 효율적
+
+
+```java
+Queue<Integer> q;	// 1~N까지 큐에 입력되어있다고 가정
+int K;	// K번째 수
+ 
+while(!q.isEmpty()) {
+ 
+	// K-1번 앞에 있는 원소를 뒤로 보낸다.
+	for(int i = 0; i < K - 1; i++) {
+		int val = q.poll();
+		q.offer(val);
+	}
+ 
+	print(q.poll());	// K번째로 나오는 원소를 삭제함과 동시에 출력한다.
+}
+```
