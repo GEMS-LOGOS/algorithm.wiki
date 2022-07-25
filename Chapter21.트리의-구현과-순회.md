@@ -19,6 +19,54 @@
 * 루트에서 어떤 노드에 도달하기 위해 거쳐야 하는 간선의 수를 `depth` 라고 부름
 * 트리에서 가장 깊숙히 있느 ㄴ노드의 깊이를 트리의 높이 `height` 라고 부름
 * 트리는 `재귀적 성질` 을 가지고 있음, 하위 트리가 `서브 트리` 취급을 받을 수 있기 때문
+* 그래프의 한 종류이다. ‘최소 연결 트리’ 라고도 불린다.
+* 트리는 계층 모델 이다.
+* 트리는 DAG(Directed Acyclic Graphs, 방향성이 있는 비순환 그래프)의 한 종류이다.
+* loop나 circuit이 없다. 당연히 self-loop도 없다.
+* 노드가 N개인 트리는 항상 N-1개의 간선(edge)을 가진다.
+* 즉, 간선은 항상 (정점의 개수 - 1) 만큼을 가진다.
+* 루트에서 어떤 노드로 가는 경로는 유일하다.
+* 임의의 두 노드 간의 경로도 유일하다. 즉, 두 개의 정점 사이에 반드시 1개의 경로만을 가진다.
+* 한 개의 루트 노드만이 존재하며 모든 자식 노드는 한 개의 부모 노드만을 가진다.
+* 부모-자식 관계이므로 흐름은 top-bottom 아니면 bottom-top으로 이루어진다.
+* 순회는 Pre-order, In-order 아니면 Post-order로 이루어진다. 이 3가지 모두 DFS/BFS 안에 있다.
+* 트리는 이진 트리, 이진 탐색 트리, 균형 트리(AVL 트리, red-black 트리), 이진 힙(최대힙, 최소힙) 등이 있다.
 
 ## 21.2 트리의 순회
 
+* IN ORDER
+```c
+void inOrderTraversal(TreeNode node) {
+  if(node != null) {
+   inOrderTraversal(node.left);
+   visit(node);
+   inOrderTraversal(node.right);
+  }
+}
+```
+
+* PRE ORDER
+```c
+void preOrderTraversal(TreeNode node) {
+  if(node != null) {
+   visit(node);
+   preOrderTraversal(node.left);
+   preOrderTraversal(node.right);
+  }
+}
+```
+
+* POST ORDER
+```c
+void postOrderTraversal(TreeNode node) {
+  if(node != null) {
+   postOrderTraversal(node.left);
+   postOrderTraversal(node.right);
+   visit(node);
+  }
+}
+```
+
+* Full Binary Tree
+* Complete Binary Tree
+* Perfect Binary Tree
